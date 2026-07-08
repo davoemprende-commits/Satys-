@@ -29,6 +29,10 @@ de inicio del celular.
 
 ## Configuración
 
+> 📋 **¿Primera vez?** Sigue la **[Guía de despliegue paso a paso](GUIA-DESPLIEGUE.md)** —
+> deja el sistema funcionando en ~30 minutos, incluye pacientes de prueba
+> (`supabase/seed.sql`), checklist de pruebas en celular y guion de capacitación.
+
 ### 1. Supabase
 
 1. Crear un proyecto en [supabase.com](https://supabase.com).
