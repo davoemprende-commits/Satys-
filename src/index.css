@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --malva: #b57a96;
+  --malva-suave: #e8d3de;
+  --crema: #fbf7f9;
+  --tinta: #4a3b44;
+  --verde-ok: #7fa98d;
+  --coral-alerta: #d98880;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-crema text-tinta font-sans;
+  overscroll-behavior-y: none;
+}
+
+/* Inputs mínimo 16px: evita el zoom automático en iOS */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@layer components {
+  .boton-principal {
+    @apply w-full min-h-[48px] rounded-2xl bg-malva text-white font-semibold text-lg
+      flex items-center justify-center gap-2 active:scale-[0.98] transition-transform
+      disabled:opacity-50;
+  }
+  .boton-secundario {
+    @apply w-full min-h-[48px] rounded-2xl bg-malva-suave text-tinta font-semibold
+      flex items-center justify-center gap-2 active:scale-[0.98] transition-transform;
+  }
+  .campo {
+    @apply w-full min-h-[48px] rounded-xl border border-malva-suave bg-white px-4 py-3
+      focus:outline-none focus:ring-2 focus:ring-malva placeholder:text-tinta/40;
+  }
+  .etiqueta {
+    @apply block mb-1 font-semibold text-sm;
+  }
+  .tarjeta {
+    @apply bg-white rounded-2xl shadow-sm border border-malva-suave/60 p-4;
+  }
+  .chip {
+    @apply inline-flex items-center min-h-[44px] px-4 rounded-full border-2 text-sm
+      font-semibold transition-colors select-none cursor-pointer;
+  }
+  .chip-off {
+    @apply border-malva-suave bg-white text-tinta/70;
+  }
+  .chip-on {
+    @apply border-malva bg-malva-suave text-tinta;
+  }
+}
