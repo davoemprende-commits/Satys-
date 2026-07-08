@@ -1,6 +1,23 @@
 import { useState } from 'react'
 import { supabase, supabaseConfigurado } from '../lib/supabase'
 
+function mensajeError(err) {
+  const m = (err?.message || '').toLowerCase()
+  if (m.includes('email not confirmed')) {
+    return 'El correo aún no está confirmado. En Supabase: Authentication → Users → menú ⋯ del usuario → Confirm email.'
+  }
+  if (m.includes('invalid login credentials')) {
+    return 'Correo o contraseña incorrectos.'
+  }
+  if (m.includes('fetch') || m.includes('network') || err?.status === 0) {
+    return 'No se pudo conectar con la base de datos. Revisa la conexión a internet o las variables de Supabase en Netlify.'
+  }
+  if (m.includes('rate limit') || m.includes('too many')) {
+    return 'Demasiados intentos seguidos. Espera un minuto y vuelve a intentar.'
+  }
+  return `No se pudo ingresar: ${err?.message || 'error desconocido'}`
+}
+
 export default function Login() {
   const [correo, setCorreo] = useState('')
   const [clave, setClave] = useState('')
@@ -16,7 +33,7 @@ export default function Login() {
       password: clave,
     })
     setCargando(false)
-    if (err) setError('Correo o contraseña incorrectos')
+    if (err) setError(mensajeError(err))
   }
 
   return (
