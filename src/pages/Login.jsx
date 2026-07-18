@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { supabase, supabaseConfigurado } from '../lib/supabase'
+import { supabase, supabaseConfigurado, supabaseUrl, supabaseUrlValida } from '../lib/supabase'
 
 function mensajeError(err) {
   const m = (err?.message || '').toLowerCase()
@@ -49,6 +49,21 @@ export default function Login() {
       {!supabaseConfigurado && (
         <p className="mb-4 text-sm text-center font-semibold text-coral-alerta bg-coral-alerta/10 rounded-xl p-3">
           Falta configurar la conexión a Supabase (VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY).
+        </p>
+      )}
+      {supabaseConfigurado && !supabaseUrlValida && (
+        <div className="mb-4 text-sm font-semibold text-coral-alerta bg-coral-alerta/10 rounded-xl p-3 space-y-1">
+          <p>⚠️ La dirección de la base de datos configurada en Netlify no es de Supabase:</p>
+          <p className="font-mono text-xs break-all bg-white rounded p-2">{supabaseUrl}</p>
+          <p>
+            Debe ser el <b>Project URL</b> de Supabase (termina en <b>.supabase.co</b>). Corrige la
+            variable VITE_SUPABASE_URL en Netlify y vuelve a desplegar.
+          </p>
+        </div>
+      )}
+      {supabaseConfigurado && supabaseUrlValida && (
+        <p className="mb-4 text-xs text-center font-semibold text-verde-ok">
+          ✓ Conectado a la base de datos
         </p>
       )}
 
